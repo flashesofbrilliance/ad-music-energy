@@ -26,6 +26,17 @@ Does the Bet 0 result (CLAP embeddings + logistic regression separates upbeat fr
 - Intervals. 95% bootstrap over tracks (2,000 resamples) of the out-of-fold predictions. Gaps are paired bootstrap on the same resamples.
 - Sensitivity run (reported, not a pass line): DEAM E20 with artist-grouped 5-fold (GroupKFold by artist from DEAM metadata), because track-level splits can leak an artist across folds. Tracks with no artist in the metadata get their own group.
 
+## Amendment 2026-12-04 (before any Bet 1 number exists), after a falsification pass on Bet 0
+
+Three weaknesses in Bet 0 were raised: its "3 runs" shared one fold seed; its bootstrap never refit the model; its 200 tracks were selected extremes with artist overlap across folds unchecked; and the narrow mid band (arousal 4.7 to 5.1, Spearman 0.115) was replaced by a wider one. Bet 1 therefore adds:
+
+- **Seeds.** Every 5-fold accuracy is also run with fold seeds 0 to 4; the mean and each seed are reported. The seed 0 run stays the Bet 0 comparison.
+- **Refit bootstrap.** 200 resamples that bootstrap the training rows inside each fold and refit, test folds untouched, alongside the original test-resample bootstrap. P1 uses the lower of the two lower bounds and the seed mean for its fail line.
+- **Artist-grouped folds** across the same 5 seeds (groups assigned to folds at random per seed), with the count of artists appearing in more than one E20 track. Reported, not a pass line.
+- **Narrow band as-is.** DEAM arousal 4.7 to 5.1 reported next to the 3.5 to 6.5 band, no filtering.
+
+Pass lines are unchanged.
+
 ## Out-of-dataset test
 
 Train on all of DEAM E20, test on all of PMEmo E20 (labels cut inside PMEmo by its own arousal quantiles; no scale mapping between datasets, which is itself a limit). Also report, for the drop: PMEmo within-dataset 5-fold on E20, and the zero-shot score on PMEmo E20. The "out-of-dataset drop" is DEAM E20 5-fold accuracy minus DEAM-to-PMEmo accuracy, in points.
