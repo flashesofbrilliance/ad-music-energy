@@ -32,6 +32,57 @@ This is a one-day test on public data. It's a first step toward labeling backgro
 - **One window per track.** Songs that change energy partway through are judged on 10 seconds.
 - **Energy only.** Mood (positive or negative) and whether the music fits the ad are separate questions this doesn't answer.
 
+## Bet 1 (2026-12-04): all of DEAM, then DEAM to PMEmo
+
+Bet 0 above is unchanged. Bet 1 asks whether it holds beyond 200 hand-picked extremes and on a second dataset. Pass lines were written and committed before any run: [PREREGISTRATION_bet1.md](PREREGISTRATION_bet1.md). Full numbers: [results/results_bet1.json](results/results_bet1.json). Same model, classifier and zero-shot prompt as Bet 0. Intervals are 95% bootstrap over tracks; "refit" intervals also resample the training rows and refit.
+
+**Short version:** the classifier still beats zero-shot by a wide margin, but 97.5 to 98% was the easiest slice. On the top and bottom fifth of all DEAM it is 92.4%, on every DEAM track split at the median 79.4%, and trained on DEAM and tested on a different dataset (PMEmo) 71.2%.
+
+| Test | n | Classifier | Zero-shot (primary prompt) | Gap, points | Pre-registered line |
+|---|---|---|---|---|---|
+| DEAM, lowest vs highest 20% by arousal, 5-fold | 720 | **92.4%** (interval 90.4 to 94.3; refit 90.8 to 93.2; mean of 5 fold seeds 92.6%) | 65.3% | 27.1 (23.3 to 30.8) | P1 pass (lower bound 90.4 clears 90 narrowly), P2 pass |
+| Same, shuffled labels, 5 runs | 720 | 47 to 52% | | | P3 pass |
+| Same, folds grouped by artist (629 groups; 39 artists span more than one track) | 720 | 92.4% mean over 5 seeds (91.5 to 93.3 per seed) | | | reported only |
+| DEAM, all 1,802 tracks split at the median | 1,802 | 79.4% (77.5 to 81.4) | 59.5% | 19.9 (17.3 to 22.6) | reported only; beats zero-shot |
+| DEAM mid-band, arousal 3.5 to 6.5 (Spearman) | 1,323 | 0.60 (0.57 to 0.64) | | | P6 pass |
+| DEAM narrow band 4.7 to 5.1 (Spearman), reported as is | 228 | 0.05 (-0.08 to 0.18) | | | not a pass line |
+| **Train DEAM, test PMEmo**, lowest vs highest 20% | 306 | **71.2%** (66.0 to 76.5) | 52.3% | 19.0 (14.7 to 23.2) | **P4 partial** (needed 85% point, 80% lower bound) |
+| Train DEAM, test PMEmo, all tracks split at the median | 767 | 60.5% (57.1 to 63.9) | 51.0% | 9.5 (7.2 to 11.6) | reported only |
+| Train DEAM, test PMEmo mid-band (Spearman) | 274 | 0.18 (0.06 to 0.29) | | | P7 reported only |
+| PMEmo alone, lowest vs highest 20%, 5-fold | 306 | 96.7% (94.8 to 98.7) | 52.3% | 44.4 | reference for the drop |
+
+**Out-of-dataset drop:** 21.1 points (DEAM 5-fold 92.4% to DEAM-to-PMEmo 71.2%). The same classifier trained inside PMEmo scores 96.7%, so the labels are learnable there; the loss comes from moving between datasets, not from PMEmo being unlabelable.
+
+**What this says**
+- The Bet 0 pattern holds: a trained classifier on CLAP embeddings beats zero-shot by 19 to 27 points on every within-dataset test, and the shuffled-label control sits at chance.
+- The 97.5 to 98% should be quoted as "on the 100 calmest vs 100 most energetic of 1,802 tracks". On the wider fifth it is 92.4%, and all-tracks it is 79.4%.
+- The result does not carry over to a second dataset at the level Bet 0 suggested. 71.2% is above chance and above zero-shot, which is at chance on PMEmo (52%), and well below the 85% line.
+- Mid-range ranking holds on all of DEAM (0.60, matching Bet 0's 0.60 on 200 tracks). The narrow 4.7 to 5.1 band is still near zero, as in Bet 0; I report it rather than replace it.
+- Artist grouping did not lower accuracy (92.4% vs 92.6%), so artist overlap within DEAM is not what produces the number.
+
+**Not a clean transfer test:** PMEmo is chart songs (the metadata I looked at includes pop and hip-hop) cut to chorus excerpts, with vocals; DEAM is mostly Free Music Archive tracks. Labels in each dataset are cut by that dataset's own quantiles (no scale mapping), and the datasets were annotated separately. Part of the 21-point drop may be label-scale mismatch rather than audio difference; this run cannot separate them.
+
+### Datasets checked (2026-12-04)
+
+| Candidate | Licence | Audio | Used |
+|---|---|---|---|
+| DEAM, official source (cvml.unige.ch) | Creative Commons BY-NC (per the dataset manual); research use fine, commercial use not | 1,802 MP3 clips, downloaded, all 1,802 embedded | Yes (same source as Bet 0) |
+| `Rehead/DEAM_continuous_annotations` (Hugging Face) | No licence tag; re-hosts DEAM, so DEAM's BY-NC terms apply | 100 parquet shards, 16 GB of full-length audio; reachable, not downloaded | No (official source is 1.3 GB and matches Bet 0) |
+| `csdhbg/PMEmo2019` (Hugging Face) | No licence tag on the Hugging Face copy; the PMEmo authors describe it as available to the research community for benchmarking. The songs are commercial chart tracks. Use for research only; do not redistribute | 794 chorus MP3 clips in a 680 MB zip, downloaded, 794 of 794 embedded; 767 have annotations | Yes (transfer test) |
+| `rkstgr/mtg-jamendo` | Apache-2.0 on the Hugging Face card; the underlying Jamendo tracks carry their own Creative Commons licences | 230 tar files, 258 GB; reachable, not downloaded | No (mood tags, no arousal rating; too large for this check) |
+| `google/MusicCaps` | CC BY-SA 4.0 (captions) | Not included; the file lists YouTube IDs only | No |
+
+PMEmo was fetched from a third-party Hugging Face re-upload. Its arousal scale is 0 to 1; DEAM's is 1 to 9.
+
+### Reproduce Bet 1
+
+```bash
+# DEAM and PMEmo unzipped into ./deam and ./pmemo; DEAM metadata.zip into ./deam_meta
+venv/bin/python bet1_embed.py deam deam out/deam_emb.npz
+venv/bin/python bet1_embed.py pmemo pmemo/PMEmo2019 out/pmemo_emb.npz
+venv/bin/python bet1_analyze.py deam out/deam_emb.npz pmemo/PMEmo2019 out/pmemo_emb.npz deam_meta results/results_bet1.json
+```
+
 ## Next
 
 1. Test on music separated from real ad audio (voice-over removed).

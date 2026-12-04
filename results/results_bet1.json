@@ -1,0 +1,306 @@
+{
+ "date": "2026-12-04",
+ "model": "laion/clap-htsat-unfused",
+ "bootstrap_resamples": 2000,
+ "primary_prompt": "mellow, calm, relaxed background music | upbeat, energetic, lively background music",
+ "dataset_sizes": {
+  "deam": 1802,
+  "pmemo": 767
+ },
+ "cutpoints": {
+  "deam_e20_arousal_1to9": [
+   3.5,
+   6.0
+  ],
+  "pmemo_e20_arousal_0to1": [
+   0.45,
+   0.8
+  ],
+  "deam_median": [
+   4.9
+  ],
+  "pmemo_median": [
+   0.65
+  ]
+ },
+ "deam_e20": {
+  "n": 720,
+  "lr_acc": 0.9236,
+  "lr_ci": [
+   0.9042,
+   0.9431
+  ],
+  "lr_acc_by_seed": [
+   0.9236,
+   0.9306,
+   0.9181,
+   0.9306,
+   0.9264
+  ],
+  "lr_acc_seed_mean": 0.9259,
+  "lr_ci_refit": [
+   0.9083,
+   0.932
+  ],
+  "zs_primary_acc": 0.6528,
+  "zs_primary_ci": [
+   0.6194,
+   0.6875
+  ],
+  "zs_best_of_4": 0.6597,
+  "zs_worst_of_4": 0.5069,
+  "zs_by_prompt": {
+   "mellow, calm, relaxed background music | upbeat, energetic, lively background music": 0.6528,
+   "slow quiet music | fast loud music": 0.6514,
+   "low energy song | high energy song": 0.6597,
+   "soft gentle ambient track | driving exciting dance track": 0.5069
+  },
+  "gap_pts": 27.08,
+  "gap_ci_pts": [
+   23.33,
+   30.84
+  ],
+  "shuffled_label_acc": [
+   0.5014,
+   0.5222,
+   0.5056,
+   0.4694,
+   0.5153
+  ]
+ },
+ "deam_e20_artist_grouped": {
+  "lr_acc_by_seed": [
+   0.9333,
+   0.9278,
+   0.925,
+   0.9153,
+   0.9194
+  ],
+  "lr_acc_seed_mean": 0.9242,
+  "lr_ci": [
+   0.9153,
+   0.95
+  ],
+  "n_groups": 629,
+  "artists_in_more_than_one_track": 39
+ },
+ "deam_med": {
+  "n": 1802,
+  "lr_acc": 0.7936,
+  "lr_ci": [
+   0.7747,
+   0.8135
+  ],
+  "lr_acc_by_seed": [
+   0.7936,
+   0.7941,
+   0.7941,
+   0.7941,
+   0.7958
+  ],
+  "lr_acc_seed_mean": 0.7943,
+  "lr_ci_refit": [
+   0.768,
+   0.7925
+  ],
+  "zs_primary_acc": 0.5949,
+  "zs_primary_ci": [
+   0.5727,
+   0.6171
+  ],
+  "zs_best_of_4": 0.5954,
+  "zs_worst_of_4": 0.5083,
+  "zs_by_prompt": {
+   "mellow, calm, relaxed background music | upbeat, energetic, lively background music": 0.5949,
+   "slow quiet music | fast loud music": 0.5882,
+   "low energy song | high energy song": 0.5954,
+   "soft gentle ambient track | driving exciting dance track": 0.5083
+  },
+  "gap_pts": 19.87,
+  "gap_ci_pts": [
+   17.26,
+   22.59
+  ],
+  "shuffled_label_acc": [
+   0.4745,
+   0.5089,
+   0.5105,
+   0.5017,
+   0.53
+  ]
+ },
+ "deam_mid_band": {
+  "band": [
+   3.5,
+   6.5
+  ],
+  "n": 1323,
+  "spearman": 0.6015,
+  "spearman_ci": [
+   0.5657,
+   0.6355
+  ]
+ },
+ "deam_narrow_band_4p7_5p1_as_is": {
+  "band": [
+   4.7,
+   5.1
+  ],
+  "n": 228,
+  "spearman": 0.054,
+  "spearman_ci": [
+   -0.0757,
+   0.1831
+  ]
+ },
+ "pmemo_e20_within": {
+  "n": 306,
+  "lr_acc": 0.9673,
+  "lr_ci": [
+   0.9476,
+   0.9869
+  ],
+  "lr_acc_by_seed": [
+   0.9673,
+   0.9641,
+   0.9575,
+   0.9673,
+   0.9608
+  ],
+  "lr_acc_seed_mean": 0.9634,
+  "lr_ci_refit": [
+   0.9412,
+   0.9706
+  ],
+  "zs_primary_acc": 0.5229,
+  "zs_primary_ci": [
+   0.4672,
+   0.5784
+  ],
+  "zs_best_of_4": 0.5229,
+  "zs_worst_of_4": 0.5,
+  "zs_by_prompt": {
+   "mellow, calm, relaxed background music | upbeat, energetic, lively background music": 0.5229,
+   "slow quiet music | fast loud music": 0.5065,
+   "low energy song | high energy song": 0.5229,
+   "soft gentle ambient track | driving exciting dance track": 0.5
+  },
+  "gap_pts": 44.44,
+  "gap_ci_pts": [
+   38.56,
+   50.33
+  ],
+  "shuffled_label_acc": [
+   0.4673,
+   0.4641,
+   0.5425,
+   0.5196,
+   0.415
+  ]
+ },
+ "pmemo_med_within": {
+  "n": 767,
+  "lr_acc": 0.8201,
+  "lr_ci": [
+   0.7927,
+   0.8462
+  ],
+  "lr_acc_by_seed": [
+   0.8201,
+   0.8266,
+   0.8292,
+   0.8253,
+   0.824
+  ],
+  "lr_acc_seed_mean": 0.825,
+  "lr_ci_refit": [
+   0.7979,
+   0.8305
+  ],
+  "zs_primary_acc": 0.5098,
+  "zs_primary_ci": [
+   0.4746,
+   0.545
+  ],
+  "zs_best_of_4": 0.5098,
+  "zs_worst_of_4": 0.5007,
+  "zs_by_prompt": {
+   "mellow, calm, relaxed background music | upbeat, energetic, lively background music": 0.5098,
+   "slow quiet music | fast loud music": 0.5033,
+   "low energy song | high energy song": 0.5098,
+   "soft gentle ambient track | driving exciting dance track": 0.5007
+  },
+  "gap_pts": 31.03,
+  "gap_ci_pts": [
+   26.47,
+   35.34
+  ],
+  "shuffled_label_acc": [
+   0.5007,
+   0.5033,
+   0.5632,
+   0.4876,
+   0.4707
+  ]
+ },
+ "deam_to_pmemo_e20": {
+  "n": 306,
+  "lr_acc": 0.7124,
+  "lr_ci": [
+   0.6601,
+   0.7647
+  ],
+  "zs_primary_acc": 0.5229,
+  "zs_primary_ci": [
+   0.4705,
+   0.5752
+  ],
+  "zs_best_of_4": 0.5229,
+  "gap_pts": 18.95,
+  "gap_ci_pts": [
+   14.71,
+   23.2
+  ]
+ },
+ "deam_to_pmemo_med": {
+  "n": 767,
+  "lr_acc": 0.605,
+  "lr_ci": [
+   0.5711,
+   0.6389
+  ],
+  "zs_primary_acc": 0.5098,
+  "zs_primary_ci": [
+   0.4733,
+   0.545
+  ],
+  "zs_best_of_4": 0.5098,
+  "gap_pts": 9.52,
+  "gap_ci_pts": [
+   7.17,
+   11.6
+  ]
+ },
+ "drop_pts_deam_e20_5fold_minus_transfer": 21.12,
+ "deam_to_pmemo_mid_band": {
+  "band": [
+   0.375,
+   0.625
+  ],
+  "n": 274,
+  "spearman": 0.1771,
+  "spearman_ci": [
+   0.0618,
+   0.2935
+  ]
+ },
+ "verdicts": {
+  "P1": "pass",
+  "P2": "pass",
+  "P3": "pass",
+  "P4": "partial",
+  "P5_beats_zero_shot": true,
+  "P6": "pass",
+  "P7": "reported only"
+ }
+}
