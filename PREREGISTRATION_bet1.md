@@ -22,7 +22,7 @@ Does the Bet 0 result (CLAP embeddings + logistic regression separates upbeat fr
   - **E20**: lowest 20% of mean arousal = mellow, highest 20% = upbeat, middle 60% dropped. About 360 + 360 on DEAM, about 150 + 150 on PMEmo. The 200 Bet 0 tracks are inside this set.
   - **MED**: every track, split at the dataset median. This is the hard version: no gap between classes.
 - Mid-range band. DEAM: arousal 3.5 to 6.5 on the 1 to 9 scale, as in Bet 0, now on all tracks that fall in it. PMEmo: the same fraction of its scale, arousal 0.375 to 0.625 on 0 to 1 (3.5 to 6.5 mapped linearly from 1 to 9).
-- Audio window. DEAM: 10 s from 15 s in, as in Bet 0. PMEmo clips are 25 to 35 s chorus excerpts, so the window is the 10 s centred in the clip (a 15 s offset would run off the end of some).
+- Audio window. DEAM: 10 s from 15 s in, as in Bet 0. PMEmo clips are chorus excerpts of 11 to 88 s (median 36 s), so the window is the 10 s centred in the clip (a 15 s offset would run off the end of some). Correction 2026-12-04, before any run: the first draft said 25 to 35 s, which was wrong; measured from PMEmo `metadata.csv`.
 - Intervals. 95% bootstrap over tracks (2,000 resamples) of the out-of-fold predictions. Gaps are paired bootstrap on the same resamples.
 - Sensitivity run (reported, not a pass line): DEAM E20 with artist-grouped 5-fold (GroupKFold by artist from DEAM metadata), because track-level splits can leak an artist across folds. Tracks with no artist in the metadata get their own group.
 
