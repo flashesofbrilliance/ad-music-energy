@@ -1,10 +1,13 @@
 # Upbeat or mellow? A small test on music energy
 
-Can an off-the-shelf audio model tell upbeat music from mellow music? Asked directly, it gets 72.5% right, and the answer moves with the wording of the prompt. A simple classifier trained on the same model's embeddings gets about 98% on the clearest calm vs energetic tracks.
+Can an off-the-shelf audio model tell upbeat music from mellow music? A simple classifier trained on its embeddings can, on public music: **about 92%** on the clearest fifth of 1,802 tracks, against 65% for asking the same model directly. It holds up less well on a different dataset (**71%**, under the 85% line set in advance), which is why music from real ads is the next check.
 
-This is a one-day test on public data. It's a first step toward labeling background music in video ads, not a finished tool.
+This is a test on public data. It's a first step toward labeling background music in video ads, not a finished tool.
 
-## Results
+- **Bet 0** (below): the first small check, on the 100 calmest vs the 100 most energetic DEAM tracks.
+- **Bet 1** ([jump](#bet-1-2026-12-04-all-of-deam-then-deam-to-pmemo)): all of DEAM, more seeds, refit intervals, artist-grouped folds, and a second dataset (PMEmo).
+
+## Bet 0: the first check (200 tracks)
 
 | Method | Accuracy (200 tracks) |
 |---|---|
@@ -27,7 +30,7 @@ This is a one-day test on public data. It's a first step toward labeling backgro
 
 ## Limits
 
-- **Not yet repeated.** All results use one random seed, and the interval resamples one model's predictions without retraining. A multi-seed, retrained run is next.
+- **Bet 0 was one seed, no refit.** Its interval resamples one model's predictions without retraining. Bet 1 repeats it with five seeds and refit intervals.
 
 - **General music, not ads.** DEAM is mostly Free Music Archive tracks. Ad beds are mixed under voice-over and often edited; accuracy there is untested.
 - **Extremes are easy.** The ~98% is on clearly calm vs clearly energetic tracks. The mid-range result (0.60) is the more honest picture of hard cases.
@@ -87,11 +90,14 @@ venv/bin/python bet1_analyze.py deam out/deam_emb.npz pmemo/PMEmo2019 out/pmemo_
 
 ## Next
 
-1. Test on music separated from real ad audio (voice-over removed).
-2. Add valence (positive vs negative mood) as a second axis.
-3. Check whether music labels predict ad results, using tests where the same ad ran with two different soundtracks.
+1. Test on music separated from real ad audio (voice-over removed). Bet 1's 71% on a second dataset says this is where the result is earned or lost.
+2. Separate label-scale mismatch from audio difference in the DEAM to PMEmo drop.
+3. Add valence (positive vs negative mood) as a second axis.
+4. Check whether music labels predict ad results, using tests where the same ad ran with two different soundtracks.
 
 ## Run it
+
+Setup once, then Bet 0, then Bet 1.
 
 ```bash
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
@@ -101,7 +107,17 @@ venv/bin/python guardrails.py data
 venv/bin/python guardrails_mid.py data
 ```
 
-Runs in a few minutes on a laptop (Apple Silicon uses the GPU through MPS).
+Bet 0 runs in a few minutes on a laptop (Apple Silicon uses the GPU through MPS). For Bet 1, see [Reproduce Bet 1](#reproduce-bet-1); embedding all 1,802 DEAM tracks takes longer.
+
+### Score your own tracks
+
+There is no one-line command for this yet. The steps, using the code that is here:
+
+1. **Embed** each track the same way the tests do: one 10-second window from 15 seconds in, mono, 48 kHz, through `laion/clap-htsat-unfused`, L2-normalised. `bet1_embed.py` shows the exact calls; it expects DEAM or PMEmo folder layouts, so copy its loop for your own folder.
+2. **Train** a logistic regression on the DEAM embeddings (`out/deam_emb.npz` from Reproduce Bet 1) with the lowest vs highest 20% arousal labels, as `bet1_analyze.py` builds them.
+3. **Predict** on your embeddings. Read the output as "closer to DEAM's calm or energetic extremes", not as a calibrated score.
+
+Expect it to be weaker than the headline on audio unlike DEAM: on PMEmo it scored 71%. Music under voice-over is untested.
 
 ## License
 
