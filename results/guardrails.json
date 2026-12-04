@@ -1,0 +1,29 @@
+{
+ "extremes_acc": 0.98,
+ "acc_95ci": [
+  0.96,
+  0.995
+ ],
+ "shuffled_label_acc": [
+  0.585,
+  0.485,
+  0.545,
+  0.545,
+  0.565
+ ],
+ "zero_shot_by_prompt": {
+  "mellow, calm, relaxed background music | upbeat, energetic, lively background music": 0.725,
+  "slow quiet music | fast loud music": 0.71,
+  "low energy song | high energy song": 0.695,
+  "soft gentle ambient track | driving exciting dance track": 0.515
+ },
+ "zero_shot_spread": 0.20999999999999996,
+ "middle_band": {
+  "n": 200,
+  "arousal_range": [
+   4.7,
+   5.1
+  ],
+  "spearman": 0.11494146230858998
+ }
+}
