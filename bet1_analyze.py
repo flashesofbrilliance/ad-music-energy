@@ -24,8 +24,8 @@ de = de.merge(ann[["song_id", "arousal_mean"]], on="song_id", how="left"); keep 
 de, XD = de[keep].reset_index(drop=True), XD_all[keep]
 meta = []
 for f in glob.glob(f"{meta_dir}/**/*.csv", recursive=True):
-    m = pd.read_csv(f, encoding="latin-1", usecols=lambda c: c.lower() in ("id", "artist"))
-    m.columns = [c.lower() for c in m.columns]; meta.append(m[["id", "artist"]])
+    m = pd.read_csv(f, encoding="latin-1", usecols=lambda c: c.lower() in ("id", "song_id", "artist"))
+    m.columns = ["id" if c.lower() == "song_id" else c.lower() for c in m.columns]; meta.append(m[["id", "artist"]])
 meta = pd.concat(meta).drop_duplicates("id").rename(columns={"id": "song_id"})
 de = de.merge(meta, on="song_id", how="left"); art = de.artist.fillna("").str.strip().str.lower()
 de["group"] = np.where(art == "", "id" + de.song_id.astype(str), art)
