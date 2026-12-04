@@ -1,6 +1,6 @@
 # Upbeat or mellow? A small test on music energy
 
-Can an off-the-shelf audio model tell upbeat music from mellow music? Asked directly, it gets 72.5% right, and the answer moves with the wording of the prompt. A simple classifier trained on the same model's embeddings gets 98%.
+Can an off-the-shelf audio model tell upbeat music from mellow music? Asked directly, it gets 72.5% right, and the answer moves with the wording of the prompt. A simple classifier trained on the same model's embeddings gets 97.5 to 98% across three runs.
 
 This is a one-day test on public data. It's a first step toward labeling background music in video ads, not a finished tool.
 
@@ -10,7 +10,7 @@ This is a one-day test on public data. It's a first step toward labeling backgro
 |---|---|
 | CLAP zero-shot, best of 4 prompts | 72.5% |
 | CLAP zero-shot, worst of 4 prompts | 51.5% |
-| CLAP embeddings + logistic regression, 5-fold | **98%** (95% bootstrap interval 96 to 99.5%) |
+| CLAP embeddings + logistic regression, 5-fold | **97.5 to 98%** across three runs (95% bootstrap interval 95 to 99.5%) |
 | Same classifier trained on shuffled labels (5 runs) | 49 to 59% (chance) |
 
 - **Human ceiling:** individual raters agreed with the consensus label 92% of the time. The classifier predicts the consensus, which is why it can score above a single rater.
@@ -28,7 +28,7 @@ This is a one-day test on public data. It's a first step toward labeling backgro
 ## Limits
 
 - **General music, not ads.** DEAM is mostly Free Music Archive tracks. Ad beds are mixed under voice-over and often edited; accuracy there is untested.
-- **Extremes are easy.** The 98% is on clearly calm vs clearly energetic tracks. The mid-range result (0.60) is the more honest picture of hard cases.
+- **Extremes are easy.** The 97.5 to 98% is on clearly calm vs clearly energetic tracks. The mid-range result (0.60) is the more honest picture of hard cases.
 - **One window per track.** Songs that change energy partway through are judged on 10 seconds.
 - **Energy only.** Mood (positive or negative) and whether the music fits the ad are separate questions this doesn't answer.
 
