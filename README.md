@@ -7,7 +7,20 @@ This is a test on public data. It's a first step toward labeling background musi
 - **Bet 0** (below): the first small check, on the 100 calmest vs the 100 most energetic DEAM tracks.
 - **Bet 1** ([jump](#bet-1-2026-12-04-all-of-deam-then-deam-to-pmemo)): all of DEAM, more seeds, refit intervals, artist-grouped folds, and a second dataset (PMEmo).
 
+## Results at a glance: which number to quote
+
+| Test | Trained classifier | Asking the model directly (zero-shot, one fixed prompt) | Quote it as |
+|---|---|---|---|
+| Clearest fifth of all 1,802 DEAM tracks (Bet 1, headline) | **92.4%** | 65.3% | The main result |
+| All 1,802 DEAM tracks, split at the median | 79.4% | 59.5% | The harder, everyday case |
+| Trained on DEAM, tested on a second dataset (PMEmo) | **71.2%** | 52.3% | Under the 85% line set in advance: a miss |
+| 100 calmest vs 100 most energetic tracks (Bet 0) | about 98% | 72.5% (best of 4 prompts) | The easiest slice only; not the headline |
+
+The 98% from Bet 0 is real but comes from the 200 most extreme tracks, one model and one seed. Bet 1 replaced it as the headline. Pass lines for Bet 1 were committed before any run ([PREREGISTRATION_bet1.md](PREREGISTRATION_bet1.md)).
+
 ## Bet 0: the first check (200 tracks)
+
+> Bet 0 was the first, smallest check, kept here unchanged as a record. Its numbers are the easiest slice; use the table above for the headline.
 
 | Method | Accuracy (200 tracks) |
 |---|---|
